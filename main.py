@@ -19,20 +19,6 @@ def run_applescript(script):
     subprocess.run(["osascript", "-e", script])
 
 
-# Create a new reminders list with a cretain name if it doesn't exist if that
-def create_list(name):
-    name = name.replace('"', '\\"')
-    script = f"""
-    tell application "Reminders"
-        if not (exists list "{name}") then
-            make new list with properties {{name:"{name}"}}
-        end if
-    end tell
-    """
-    run_applescript(script)
-    time.sleep(0.3)
-
-
 # Adds a reminder to a list thingy
 def add_reminder(list_name, reminder_text):
     list_name = list_name.replace('"', '\\"')
@@ -86,7 +72,6 @@ def read_file():
 grocery_dict = read_file()
 for store, items in grocery_dict.items():
     print(f"Store: {store}")
-    create_list(store)
     for item in items:
         print(f"Item: {item}")
         add_reminder(store, item)
