@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 # variety of words for the same stores so heres a mapping
+#rename the stores to your lists and the mapping to however you write your lists
 map_keyword_to_list = {
     "Whole Foods": ["whole"],
     "Trader Joes": ["trader"],
